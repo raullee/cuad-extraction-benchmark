@@ -1,0 +1,713 @@
+{
+  "aggregate": [
+    {
+      "category": "Governing Law",
+      "support": 20,
+      "lex_applicable": false,
+      "lex_recall": null,
+      "lex_precision": null,
+      "lex_avg_candidates": null,
+      "llm_recall": null,
+      "llm_precision": null
+    },
+    {
+      "category": "Effective Date",
+      "support": 20,
+      "lex_applicable": true,
+      "lex_recall": 0.9,
+      "lex_precision": 0.8790322580645161,
+      "lex_avg_candidates": 6.2,
+      "llm_recall": null,
+      "llm_precision": null
+    },
+    {
+      "category": "Expiration Date",
+      "support": 19,
+      "lex_applicable": true,
+      "lex_recall": 0.42105263157894735,
+      "lex_precision": 0.3017241379310345,
+      "lex_avg_candidates": 6.105263157894737,
+      "llm_recall": null,
+      "llm_precision": null
+    },
+    {
+      "category": "Renewal Term",
+      "support": 5,
+      "lex_applicable": true,
+      "lex_recall": 1.0,
+      "lex_precision": 0.22641509433962265,
+      "lex_avg_candidates": 10.6,
+      "llm_recall": null,
+      "llm_precision": null
+    },
+    {
+      "category": "Cap On Liability",
+      "support": 9,
+      "lex_applicable": true,
+      "lex_recall": 0.3333333333333333,
+      "lex_precision": 0.04054054054054054,
+      "lex_avg_candidates": 8.222222222222221,
+      "llm_recall": null,
+      "llm_precision": null
+    }
+  ],
+  "cells": [
+    {
+      "contract": "2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding Agreement_ Agency Agreement",
+      "category": "Governing Law",
+      "gold": "This Agreement will be governed and construed in accordance with the laws of the State of California without giving effect to conflict of laws principles.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding Agreement_ Agency Agreement",
+      "category": "Effective Date",
+      "gold": "June 21, 1999",
+      "lexnlp_candidates": 4,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding Agreement_ Agency Agreement",
+      "category": "Expiration Date",
+      "gold": "The term of this Agreement shall continue for one (1) year following the Launch Date, unless earlier terminated as provided herein.",
+      "lexnlp_candidates": 4,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding Agreement_ Agency Agreement",
+      "category": "Renewal Term",
+      "gold": "A party wishing to renew this Agreement shall give the other party notice thereof no less than thirty (30) days before the expiration of the term then in effect.",
+      "lexnlp_candidates": 14,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "2ThemartComInc_19990826_10-12G_EX-10.10_6700288_EX-10.10_Co-Branding Agreement_ Agency Agreement",
+      "category": "Cap On Liability",
+      "gold": "EXCEPT IN THE EVENT OF A BREACH OF SECTION 11, NEITHER PARTY SHALL BE LIABLE FOR SPECIAL, INCIDENTAL OR CONSEQUENTIAL DAMAGES OR LOST PROFITS (HOWEVER ARISING, INCLUDING NEGLIGENCE) ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT, EVEN IF THE PARTIES ARE AWARE OF THE POSSIBILITY OF SUCH DAMAGES.",
+      "lexnlp_candidates": 2,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Agreement and any claim, controversy or dispute arising out of or related to this Agreement, any of the transactions contemplated hereby and/or the interpretation and enforcement of the rights and duties of the Parties, whether arising in contract, tort, equity or otherwise, shall be governed by and construed in accordance with the domestic laws of the State of Israel (including in respect of the statute of limitations or other limitations period applicable to any such claim, controversy or dispute), without giving effect to any choice or conflict of law provision or rule (whether of the State of Israel or any other jurisdiction) that would cause the application of the laws of any jurisdiction other than the State of Israel.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT",
+      "category": "Effective Date",
+      "gold": "November 1, 2019",
+      "lexnlp_candidates": 5,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ABILITYINC_06_15_2020-EX-4.25-SERVICES AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "This Agreement be deemed effective as of the Effective Date, Agreement and shall terminate on December 31, 2020, unless terminated earlier in accordance with Section 3.2.",
+      "lexnlp_candidates": 5,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE AGREEMENT",
+      "category": "Governing Law",
+      "gold": "The Joint Venturers declare that in entering into this      Agreement, they have contracted with reference to the laws of the      Commonwealth of Pennsylvania, and the construction and interpretation of      the terms and provisions of this Agreement shall be interpreted and      construed under the laws of the Commonwealth of Pennsylvania, except in      such cases and to such extent as the laws of another jurisdiction shall      necessarily control.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE AGREEMENT",
+      "category": "Effective Date",
+      "gold": "The Joint Venture shall commence on the 1st of      March, 2003,",
+      "lexnlp_candidates": 2,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ACCELERATEDTECHNOLOGIESHOLDINGCORP_04_24_2003-EX-10.13-JOINT VENTURE AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "The Joint Venture shall commence on the 1st of      March, 2003, and shall be effective until February 28, 2004 unless extended      by written agreement of the Joint Venturers not less than thirty (30) days      prior to scheduled termination.",
+      "lexnlp_candidates": 2,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Agreement shall be governed by, and construed in accordance with, the laws of the Federal Republic of Germany excluding the United Nations Convention on Contracts of International Sale of Goods (CISG) and the provisions of German private  international law.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
+      "category": "Effective Date",
+      "gold": "June 8, 2010",
+      "lexnlp_candidates": 8,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "Unless otherwise agreed in writing by Accuray and Distributor and subject to the termination rights contained in this Agreement,  this Agreement shall begin on the Effective Date and shall continue until the termination of the Strategic Alliance Agreement;  provided, however, that if a Termination Election relating to this Agreement is made pursuant to Section 10.3 of the Strategic  Alliance Agreement prior to such termination, this Agreement shall terminate 36 months after such Termination Election (the  \"Term\").",
+      "lexnlp_candidates": 8,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ACCURAYINC_09_01_2010-EX-10.31-DISTRIBUTOR AGREEMENT",
+      "category": "Cap On Liability",
+      "gold": "Without affecting Section 10 or the respective obligations of the parties under the Confidentiality Agreement and except  for any liability (i) relating to any breach associated with the unauthorized use of Intellectual Property, (ii) arising from the  intentional breach or willful misconduct of a party, or (iii) arising from the non-compliance with any mandatory applicable law or  regulation, the total aggregate liability of one party to another party for any claim relating to any breach of this Agreement (or any  Purchase Order or other agreement entered into in connection with this Agreement) (a \"Claim\") shall be limited to the aggregate  amount of the purchase prices paid by Distributor to Accuray for Products pursuant to this Agreement (or any Purchase Order or  other Agreement entered into in connection with this Agreement) during the twelve calendar months preceding the date of the  notification to the other party of such Claim less any amounts paid or payable in respect of any other Claim of which the other party  was notified during such twelve month period.",
+      "lexnlp_candidates": 11,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Agreement shall be governed and construed according to the laws of the State of Kansas.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+      "category": "Effective Date",
+      "gold": "The Term of this Agreement shall be for a period of [* ****] years and [*****] months commencing the 1st day of September 2004 and terminating the [*****] day of [*****].",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADAMSGOLFINC_03_21_2005-EX-10.17-ENDORSEMENT AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "The Term of this Agreement shall be for a period of [* ****] years and [*****] months commencing the 1st day of September 2004 and terminating the [*****] day of [*****].",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017-EX-10.11-STRATEGIC ALLIANCE AGREEMENT",
+      "category": "Governing Law",
+      "gold": "Any disputes or claims arising under this Agreement shall be governed by the laws of the State of Texas.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017-EX-10.11-STRATEGIC ALLIANCE AGREEMENT",
+      "category": "Effective Date",
+      "gold": "23rd day of  September, 2016",
+      "lexnlp_candidates": 4,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017-EX-10.11-STRATEGIC ALLIANCE AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "Term: This Study Order will continue until the Study is completed, which is expected to be ________ (__) months after the Effective Date, or until terminated early as provided in the Agreement.",
+      "lexnlp_candidates": 4,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADAPTIMMUNETHERAPEUTICSPLC_04_06_2017-EX-10.11-STRATEGIC ALLIANCE AGREEMENT",
+      "category": "Cap On Liability",
+      "gold": "NEITHER PARTY SHALL BE LIABLE FOR ANY INDIRECT OR CONSEQUENTIAL DAMAGES SUFFERED BY THE OTHER PARTY AS A RESULT OF PERFORMANCE OF ANY STUDY UNDER THIS AGREEMENT.",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADIANUTRITION,INC_04_01_2005-EX-10.D2-RESELLER AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Agreement shall be governed by and construed under the laws of the State of California, excluding conflict of laws provisions and excluding the 1980 United Nations Convention on Contracts for the International Sale of Goods.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADIANUTRITION,INC_04_01_2005-EX-10.D2-RESELLER AGREEMENT",
+      "category": "Effective Date",
+      "gold": "this ___ day of _________, 2004",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADIANUTRITION,INC_04_01_2005-EX-10.D2-RESELLER AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "The term of this Agreement shall commence on the Effective Date and continue for six (6) months.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADIANUTRITION,INC_04_01_2005-EX-10.D2-RESELLER AGREEMENT",
+      "category": "Cap On Liability",
+      "gold": "EXCEPT FOR PIVX'S OBLIGATIONS UNDER SECTION 4.2, IN NO EVENT SHALL PIVX'S OR ITS LICENSORS' LIABILITY TO DETTO OR ANY THIRD PARTY ARISING OUT OF THIS AGREEMENT EXCEED THE TOTAL AMOUNT ACTUALLY RECEIVED BY PIVX HEREUNDER DURING THE PREVIOUS SIX (6) MONTHS.",
+      "lexnlp_candidates": 1,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Agreement shall be construed and enforced in accordance with the laws of the State of California, without regard to the conflict of law principles of California or any other jurisdiction.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT",
+      "category": "Effective Date",
+      "gold": "July 1, 2020",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "This Agreement shall begin on the Effective Date and shall continue until December 31, 2020, unless extended or earlier terminated.",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)",
+      "category": "Governing Law",
+      "gold": "This Agreement shall be construed and enforced in accordance with the laws of the State of California, without regard to the conflict of law principles of California or any other jurisdiction.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)",
+      "category": "Effective Date",
+      "gold": "July 1, 2020",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ADUROBIOTECH,INC_06_02_2020-EX-10.7-CONSULTING AGREEMENT(1)",
+      "category": "Expiration Date",
+      "gold": "This Agreement shall begin on the Effective Date and shall continue until December 31, 2020, unless extended or earlier terminated.",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement",
+      "category": "Governing Law",
+      "gold": "South Dakota",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement",
+      "category": "Effective Date",
+      "gold": "31st day of March, 2000",
+      "lexnlp_candidates": 2,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement",
+      "category": "Expiration Date",
+      "gold": "This Agreement shall remain in effect for sixty (60) months from the Effective Date (the \"Initial Term\").",
+      "lexnlp_candidates": 2,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AIRSPANNETWORKSINC_04_11_2000-EX-10.5-Distributor Agreement",
+      "category": "Cap On Liability",
+      "gold": "Airspan shall not be liable to Distributor for damages of any kind, including incidental or consequential damages, on account of the termination of this agreement in accordance with this section 13.",
+      "lexnlp_candidates": 5,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Agreement takes effect upon its acceptance and execution by AIRSOPURE in the State of Texas, and shall be interpreted and construed under the laws of the State of Texas.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT",
+      "category": "Effective Date",
+      "gold": "________________, 2000",
+      "lexnlp_candidates": 1,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "The term of this Agreement shall be for 10 years commencing on the date of execution of this Agreement by AIRSOPURE.",
+      "lexnlp_candidates": 1,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AIRTECHINTERNATIONALGROUPINC_05_08_2000-EX-10.4-FRANCHISE AGREEMENT",
+      "category": "Renewal Term",
+      "gold": "At the expiration of the term or any renewal term hereof, You may, at its option, renew the Franchise granted hereunder for 2 additional terms of 10 years each on the following terms and conditions:\n\n\n\n\n\nA. You shall give AIRSOPURE notice in writing of Your election to renew this Agreement at least 3 months prior to the expiration of the then-current term.\n\nB. You shall not be in default of any provision of this Agreement or amendment hereto, including without limitation all payment obligations to AIRSOPURE and its affiliates.\n\nC. As a condition of renewal of the Franchise, You agree to execute AIRSOPURE's then-current form of franchise agreement and to comply fully with all terms and conditions thereof, and to pay AIRSOPURE the then-current renewal fee, which is presently $1,000.00. You understand that AIRSOPURE may revise its franchise agreement for any renewal term, at AIRSOPURE's sole discretion, including without limitation to increase the royalty fees or other fees payable by You or to require other obligations of franchisees.\n\nD. You shall meet AIRSOPURE's then-current qualifications and training requirements.\n\nE. You shall execute a general release in a form prescribed by AIRSOPURE releasing AIRSOPURE and its affiliates, directors, officers, employees and agents from all known and unknown claims and liabilities to the extent permitted by state and federal law.\n\nF. You may be required, at AIRSOPURE's sole discretion, to upgrade or remodel Your AIRSOPURE Center to conform to AIRSOPURE's then-current specifications and standards as specified in AIRSOPURE's Operating Manual of otherwise in writing, provided such upgrade or remodel is reasonable in terms of cost and implementation schedule.",
+      "lexnlp_candidates": 14,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ALAMOGORDOFINANCIALCORP_12_16_1999-EX-1-AGENCY AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This  Agreement  shall  be  construed  in accordance with the laws of the State of Kansas.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ALAMOGORDOFINANCIALCORP_12_16_1999-EX-1-AGENCY AGREEMENT",
+      "category": "Effective Date",
+      "gold": "___________ __, 2000",
+      "lexnlp_candidates": 8,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ALAMOGORDOFINANCIALCORP_12_16_1999-EX-1-AGENCY AGREEMENT",
+      "category": "Cap On Liability",
+      "gold": "It is expressly  agreed that the Agent shall not be liable for any loss, liability,  claim, damage or expense or be required  to  contribute  any amount  which in the  aggregate  exceeds the amount paid (excluding reimbursable expenses) to the Agent under this Agreement.",
+      "lexnlp_candidates": 7,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT",
+      "category": "Governing Law",
+      "gold": "THIS AGREEMENT SHALL BE GOVERNED IN ALL RESPECTS, INCLUDING WITHOUT LIMITATION VALIDITY, INTERPRETATION AND EFFECT, BY THE LAWS OF THE STATE OF DELAWARE APPLICABLE TO CONTRACTS EXECUTED AND TO BE PERFORMED WHOLLY WITHIN SUCH STATE WITHOUT GIVING EFFECT TO THE CHOICE OF LAW PRINCIPLES OF SUCH STATE.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT",
+      "category": "Effective Date",
+      "gold": "This Agreement is effective as of the date hereof",
+      "lexnlp_candidates": 2,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ALLISONTRANSMISSIONHOLDINGSINC_12_15_2014-EX-99.1-COOPERATION AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "This Agreement is effective as of the date hereof and shall remain in full force and effect for the period (the \"Covered Period\") commencing on the date hereof and ending on the date that is the earliest of: (i) the Company's failure to appoint the ValueAct Designee to the Board following the ValueAct Group's written request to the Company to have the ValueAct Designee appointed to the Board pursuant to Section 1(a) of this Agreement; (ii) the failure of the Company to comply in good faith with Section 1(e) of this Agreement; or (iii) the date which is the 60t h day prior to the Company's 2016 annual meeting of stockholders.",
+      "lexnlp_candidates": 2,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Agreement shall be governed by and       construed in accordance with the laws of the State of California without       regard to conflict of law principles.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+      "category": "Effective Date",
+      "gold": "August 1, 1995",
+      "lexnlp_candidates": 5,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMBASSADOREYEWEARGROUPINC_11_17_1997-EX-10.28-ENDORSEMENT AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "The term of the license hereby granted shall commence August 1, 1995 and continue until January 30, 2000, unless sooner terminated in the manner provided in the immediately succeeding sentence or as otherwise provided in this Agreement.",
+      "lexnlp_candidates": 5,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Agreement shall be interpreted under the                   laws of the State of Nevada.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+      "category": "Effective Date",
+      "gold": "Signed and effective this 25th day of May, 1999.",
+      "lexnlp_candidates": 7,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "This agreement shall terminate:\n\n                  a.       Automatically if any public authority cancels or                            declines to renew the Agency's license or Certificate                            of Authority.\n\n                  b.       Immediately if either party gives detailed written                            notice to the other of alleged gross and willful                            misconduct, fraud or material misrepresentation.",
+      "lexnlp_candidates": 7,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMERICANPHYSICIANSCAPITALINC_03_31_2003-EX-10.26-AGENCY AGREEMENT",
+      "category": "Renewal Term",
+      "gold": "This Agreement shall terminate, subject to any automatic                   renewal or extension for one year as required by law, upon                   either party giving at least one hundred twenty (120) days                   advance written notice to the other, if not otherwise contrary                   to applicable law or this Agreement.",
+      "lexnlp_candidates": 8,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTING AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Agreement shall be governed and construed and enforced in accordance with the laws of the State of New York applicable to contracts made and to be performed exclusively in that State without giving effect to the principles of conflict of laws.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTING AGREEMENT",
+      "category": "Effective Date",
+      "gold": "This Agreement shall be effective as of that date (the \"Effective Date\") the Site becomes fully operational as set forth in writing and executed by both Parties and shall continue for a period of one (1) year from the Effective Date.",
+      "lexnlp_candidates": 1,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTING AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "This Agreement shall be effective as of that date (the \"Effective Date\") the Site becomes fully operational as set forth in writing and executed by both Parties and shall continue for a period of one (1) year from the Effective Date.",
+      "lexnlp_candidates": 1,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTING AGREEMENT",
+      "category": "Renewal Term",
+      "gold": "This Agreement shall be automatically renewed for an additional one year period on each anniversary of the Effective Date, unless terminated by either Party hereto upon ninety (90) days written notice to the other.",
+      "lexnlp_candidates": 9,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "AMERICASSHOPPINGMALLINC_12_10_1999-EX-10.2-SITE DEVELOPMENT AND HOSTING AGREEMENT",
+      "category": "Cap On Liability",
+      "gold": "In the event the Company terminates this Agreement, the Company shall pay to HDI a termination payment, (the \"Termination Payment\") the amount of which shall be an amount equal to the aggregate Net Sales for the twelve (12) months preceding the Termination Date less $800,000, the balance of which shall be divided by two.",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Agreement and the rights and obligations of the Parties hereunder will be governed by the laws of the State of Delaware without regard to the conflict of laws provisions of any jurisdiction.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT",
+      "category": "Effective Date",
+      "gold": "April 14th, 2020",
+      "lexnlp_candidates": 1,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "Unless earlier terminated in accordance with Section 4.2 or 4.3, this Agreement will be in effect from the Effective Date until completion of the Research Program.",
+      "lexnlp_candidates": 1,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ANIXABIOSCIENCESINC_06_09_2020-EX-10.1-COLLABORATION AGREEMENT",
+      "category": "Cap On Liability",
+      "gold": "Financial reimbursements claimed according to such indemnification shall not exceed payments received by OntoChem under this contract.",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ARMSTRONGFLOORING,INC_01_07_2019-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
+      "category": "Governing Law",
+      "gold": "This Assignment shall be governed by the laws of the State of Delaware, its rules of conflict of laws notwithstanding.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ARMSTRONGFLOORING,INC_01_07_2019-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
+      "category": "Effective Date",
+      "gold": "December 31, 2018",
+      "lexnlp_candidates": 50,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ARMSTRONGFLOORING,INC_01_07_2019-EX-10.2-INTELLECTUAL PROPERTY AGREEMENT",
+      "category": "Expiration Date",
+      "gold": "Unless earlier terminated pursuant to the provisions hereof, the term of this Agreement and the licenses and other grants of rights (and related obligations) under this Agreement shall (i) with respect to the Arizona Licensed Trademarks, be for the Arizona Trademark License Term, (ii) with respect to the Diamond Licensed Trademarks, be for the Diamond Trademark License Term, (iii) with respect to the Phase- Out Marks, be for the term set forth in Section 6.6, and (iv) with respect to Copyrights, Know-How and Patents, be in perpetuity.",
+      "lexnlp_candidates": 50,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ASHWORTHINC_01_29_1999-EX-10.(D)-PROMOTION AGREEMENT AND NANTZ COMMUNICATIONS, INC.",
+      "category": "Governing Law",
+      "gold": "This Agreement and its formation, operation and performance      shall be governed, construed, performed, and enforced in accordance with      the laws of the State of California.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ASHWORTHINC_01_29_1999-EX-10.(D)-PROMOTION AGREEMENT AND NANTZ COMMUNICATIONS, INC.",
+      "category": "Effective Date",
+      "gold": "June 1, 1998",
+      "lexnlp_candidates": 12,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ASHWORTHINC_01_29_1999-EX-10.(D)-PROMOTION AGREEMENT AND NANTZ COMMUNICATIONS, INC.",
+      "category": "Expiration Date",
+      "gold": "Except as otherwise provided herein, this Agreement shall commence      effective June 1, 1998, and shall continue for a term of three (3) years      expiring May 31, 2001 (the \"Term\").",
+      "lexnlp_candidates": 12,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+      "category": "Governing Law",
+      "gold": "This Agreement shall be governed by and construed in accordance with the laws of the Province of British Columbia and the federal laws of Canada applicable therein, excluding its conflict-of-laws rules.",
+      "lexnlp_candidates": 0,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+      "category": "Effective Date",
+      "gold": "1s t day of June, 2004",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+      "category": "Expiration Date",
+      "gold": "The initial term of this Agreement will be for two (2) year(s) commencing on the Effective Date.",
+      "lexnlp_candidates": 3,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+      "category": "Renewal Term",
+      "gold": "Thereafter, this agreement will renew automatically from year to year unless cancelled in writing by either Party giving the other written notice of such cancellation a minimum of 60 days before the end of the then current term.",
+      "lexnlp_candidates": 8,
+      "lexnlp_hit": true,
+      "llm_pred": "",
+      "llm_hit": false
+    },
+    {
+      "contract": "ASIANDRAGONGROUPINC_08_11_2005-EX-10.5-Reseller Agreement",
+      "category": "Cap On Liability",
+      "gold": "Galaxy shall have no liability to Telnet, whether in contract, tort (including negligence), strict liability or otherwise, for any special, indirect or consequential damages or for lost profits, in any matter related to this Agreement, including but not limited to any delay or failure by Galaxy to furnish, deliver or provide Products or Services; Galaxy's liability in any matter related to Product shall be limited to the purchase price paid by Telnet for the Product with respect to which such liability relates; Galaxy's liability in any matter related to Services shall be limited to the fee paid by Telnet for the Service with respect to which the liability relates in the month or months in which the event giving rise to the liability occurred.",
+      "lexnlp_candidates": 39,
+      "lexnlp_hit": false,
+      "llm_pred": "",
+      "llm_hit": false
+    }
+  ]
+}

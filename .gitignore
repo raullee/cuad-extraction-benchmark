@@ -1,0 +1,11 @@
+.venv/
+.venv-lexnlp/
+__pycache__/
+*.pyc
+.env
+.env.*
+setup.log
+lexnlp_setup.log
+# the 38MB canonical corpus is regenerable via fetch_cuad.py; the small sample is committed
+data/CUAD_v1.json
+data/data.zip
