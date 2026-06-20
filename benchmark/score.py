@@ -150,16 +150,27 @@ def render_report(rows, cells, have_llm, n_contracts: int, model_label: str = "a
         "document with no way to target the specific clause.\n"
         "- **avg candidates** — the size of that bag.\n"
     )
+    # Dynamic ranges so the prose can never drift from the table.
+    date_rows = [r for r in rows if r["category"] != "Governing Law" and r["lex_precision"] is not None]
+    llm_date_rows = [r for r in rows if r["category"] != "Governing Law" and r["llm_precision"] is not None]
+    lex_lo = min((r["lex_precision"] for r in date_rows), default=None)
+    lex_hi = max((r["lex_precision"] for r in date_rows), default=None)
+    llm_plo = min((r["llm_precision"] for r in llm_date_rows), default=None)
+    llm_rlo = min((r["llm_recall"] for r in llm_date_rows), default=None)
+    llm_rhi = max((r["llm_recall"] for r in llm_date_rows), default=None)
+    gl_llm = gl["llm_recall"] if gl else None
     lines.append("### Reading the numbers honestly\n")
     lines.append(
         "LexNLP's high *recall* is a mirage. It returns the **identical date bag for Agreement, "
         "Effective and Expiration Date** (verified — same set of dates for all three), so the gold date "
         "being *somewhere in the bag* does not mean LexNLP can answer *which* date is which. The number "
-        "that reflects a usable answer is **precision** — the chance a single pick from its bag is "
-        "right — which is **~22–34%**. The LLM commits one targeted answer per clause at **93–100% "
-        "precision**, so its *recall* is its usable accuracy. Read head-to-head, usable extraction "
-        "accuracy is roughly **LexNLP ~22–34% vs LLM ~75–85%**, and on Governing Law it is **0% vs "
-        "85%** because LexNLP has no extractor for it at all.\n"
+        "that reflects a usable answer is **precision** — the chance a single pick from its bag is right — "
+        f"which is **{_pct(lex_lo)}–{_pct(lex_hi)}**. The LLM commits one targeted answer per clause at "
+        f"**{_pct(llm_plo)}+ precision**, so its *recall* is its usable accuracy. Read head-to-head, "
+        f"usable date-extraction accuracy is roughly **LexNLP {_pct(lex_lo)}–{_pct(lex_hi)} vs LLM "
+        f"{_pct(llm_rlo)}–{_pct(llm_rhi)}**"
+        + (f", and on Governing Law it is **0% vs {_pct(gl_llm)}**" if gl else "")
+        + " because LexNLP has no extractor for it at all.\n"
     )
 
     # The headline finding: Governing Law.
