@@ -23,38 +23,41 @@ class Category:
     match: str                # how to compare gold vs predicted: "date" | "numeric" | "text"
 
 
-# Five CUAD categories chosen so every LexNLP-comparable extractor is exercised,
-# plus Governing Law as the rule-based blind spot.
+# Categories chosen so the task is genuine *value extraction* (a discrete answer
+# exists in the gold), which is where an LLM-vs-rule-based comparison is fair.
+# The three date types share one LexNLP extractor (get_dates) on purpose: LexNLP
+# returns the *same* date bag for all three and cannot tell Agreement from
+# Effective from Expiration -- the headline failure this benchmark demonstrates.
+# Governing Law has no LexNLP extractor at all.
+#
+# CUAD's "Cap On Liability" and "Renewal Term" are deliberately excluded: their
+# gold answers are clause *sentences*, not values, so neither a money/duration
+# extractor nor a "extract the value" LLM prompt is the right task -- scoring them
+# as value extraction would be the apples-to-oranges artifact this benchmark avoids.
 CATEGORIES: list[Category] = [
     Category(
         "Governing Law",
-        "the single governing-law jurisdiction (state and/or country) whose law governs the contract",
+        "the single governing-law jurisdiction (state and/or country) whose law governs the contract; answer with just the place name",
         "none",
         "text",
     ),
     Category(
+        "Agreement Date",
+        "the date the contract was signed/executed; if the contract is simply dated (e.g. 'dated as of <date>' or 'made this <date>'), use that date",
+        "dates",
+        "date",
+    ),
+    Category(
         "Effective Date",
-        "the date the agreement becomes effective",
+        "the date the agreement becomes effective; if not separately stated, use the agreement/execution date",
         "dates",
         "date",
     ),
     Category(
         "Expiration Date",
-        "the date on which the agreement's initial term expires",
+        "the calendar date on which the agreement's initial term expires or terminates, if the contract states one",
         "dates",
         "date",
-    ),
-    Category(
-        "Renewal Term",
-        "the length of the renewal term (e.g. 'one year', '12 months')",
-        "durations",
-        "numeric",
-    ),
-    Category(
-        "Cap On Liability",
-        "the monetary cap on liability stated in the contract",
-        "money",
-        "numeric",
     ),
 ]
 
@@ -79,6 +82,28 @@ def _year_tokens(s: str) -> set[str]:
     return set(re.findall(r"\b(19|20)\d{2}\b", s or ""))
 
 
+_MONTH_NUM = {m: i + 1 for i, m in enumerate(_MONTHS)}
+
+
+def _date_keys(s: str) -> set[tuple[int, int | None]]:
+    """Extract (year, month) keys from a string, handling ISO (1999-06-21),
+    US slash (06/21/1999), and named ('June 21, 1999' / '23rd day of September,
+    2016') formats. month is None when only a bare year is present."""
+    s = (s or "").lower()
+    keys: set[tuple[int, int | None]] = set()
+    for y, m, _d in re.findall(r"\b((?:19|20)\d{2})-(\d{1,2})-(\d{1,2})\b", s):
+        keys.add((int(y), int(m)))
+    for m, _d, y in re.findall(r"\b(\d{1,2})/(\d{1,2})/((?:19|20)\d{2})\b", s):
+        if 1 <= int(m) <= 12:
+            keys.add((int(y), int(m)))
+    for mon, y in re.findall(rf"({_MONTH_RE})\s+\d{{1,2}}(?:st|nd|rd|th)?,?\s+((?:19|20)\d{{2}})", s):
+        keys.add((int(y), _MONTH_NUM[mon]))
+    for y in re.findall(r"\b((?:19|20)\d{2})\b", s):
+        if not any(k[0] == int(y) for k in keys):
+            keys.add((int(y), None))
+    return keys
+
+
 def _numbers(s: str) -> set[float]:
     out: set[float] = set()
     for raw in re.findall(r"\d[\d,]*(?:\.\d+)?", s or ""):
@@ -90,27 +115,20 @@ def _numbers(s: str) -> set[float]:
 
 
 def match_date(gold: str, pred: str) -> bool:
-    """A predicted date 'hits' a gold span if they share a 4-digit year and,
-    when both name a month, the same month. Deliberately lenient: CUAD gold
-    spans are sentence fragments, so exact ISO equality would understate both
-    extractors. The same rule is applied to LexNLP and to the LLM, so the
-    comparison stays fair."""
-    g, p = _norm(gold), _norm(pred)
-    if not g or not p:
+    """A predicted date hits a gold span when they share a (year, month) key.
+    Comparing on year+month -- not year alone -- is what makes the comparison
+    honest: LexNLP emits many same-year dates, and crediting all of them on the
+    year would inflate it. A key whose month is None matches any same-year key,
+    so a gold span that states only a year is still scored. The identical rule
+    applies to LexNLP and the LLM."""
+    gk, pk = _date_keys(gold), _date_keys(pred)
+    if not gk or not pk:
         return False
-    gy, py = _year_tokens(g), _year_tokens(p)
-    if gy and py and not (gy & py):
-        return False
-    gm = [m for m in _MONTHS if m in g]
-    pm = [m for m in _MONTHS if m in p]
-    if gm and pm and not (set(gm) & set(pm)):
-        return False
-    # require at least a shared year, or (no years anywhere) a shared month
-    if gy and py:
-        return bool(gy & py)
-    if gm and pm:
-        return bool(set(gm) & set(pm))
-    return g in p or p in g
+    for gy, gm in gk:
+        for py, pm in pk:
+            if gy == py and (gm is None or pm is None or gm == pm):
+                return True
+    return False
 
 
 def match_numeric(gold: str, pred: str) -> bool:

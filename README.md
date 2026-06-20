@@ -27,15 +27,16 @@ methodology.
 
 ## Reproduce it
 
-Requires [`uv`](https://docs.astral.sh/uv/) and an `ANTHROPIC_API_KEY`.
+Requires [`uv`](https://docs.astral.sh/uv/) and one LLM key — Anthropic, OpenRouter, or Gemini.
 
 ```bash
 # put your key where it won't end up in shell history or a transcript:
-echo 'ANTHROPIC_API_KEY=sk-ant-...' > .env
+echo 'GEMINI_API_KEY=...' > .env          # or ANTHROPIC_API_KEY / OPENROUTER_API_KEY
 
 ./run.sh            # builds envs, fetches CUAD, runs both extractors, scores
-# or override the sample size / model:
-CUAD_N=40 LLM_MODEL=claude-sonnet-4-6 ./run.sh
+# run.sh auto-picks the runner: Claude (Anthropic/OpenRouter key) or Gemini.
+# override the sample size / model:
+CUAD_N=40 ./run.sh
 ```
 
 Outputs land in `results/`: `report.md` (human-readable) and `scores.json`
@@ -46,8 +47,8 @@ Outputs land in `results/`: `report.md` (human-readable) and `scores.json`
 | Stage | File | What it does |
 | --- | --- | --- |
 | Sample | `fetch_cuad.py` | Deterministically samples N contracts from CUAD v1 into `data/cuad_sample.json` (our own schema). |
-| Rule-based | `benchmark/run_lexnlp.py` | Runs the genuine `lexnlp.extract.en.*` extractors (dates / durations / money) over each contract. Python 3.9 venv. |
-| LLM-native | `benchmark/run_llm.py` | One structured Anthropic API call per contract extracting all five clauses at once (Claude Haiku 4.5 by default). Caches to avoid re-spend. |
+| Rule-based | `benchmark/run_lexnlp.py` | Runs the genuine `lexnlp.extract.en.dates` extractor over each contract. Python 3.9 venv. |
+| LLM-native | `benchmark/run_llm.py` (Claude, via Anthropic or OpenRouter) or `benchmark/run_gemini.py` (Gemini) | One structured API call per contract extracting all four clauses at once, targeting the specific clause. Caches to avoid re-spend. The committed `results/` used `gemini-2.5-flash`. |
 | Score | `benchmark/score.py` | Scores both sides against gold with identical, lenient match rules; writes `results/`. |
 | Mapping + matching | `benchmark/categories.py` | Category → extractor mapping and the gold-vs-prediction match logic. |
 

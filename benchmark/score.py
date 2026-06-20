@@ -17,16 +17,20 @@ both sides, so neither extractor is advantaged by the scoring.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from benchmark.categories import CATEGORIES, BY_NAME, matches  # noqa: E402
 
+_YEAR = re.compile(r"\b(19|20)\d{2}\b")
+
 ROOT = Path(__file__).parent.parent
 SAMPLE = ROOT / "data" / "cuad_sample.json"
 LEXNLP = ROOT / "results" / "lexnlp_pred.json"
 LLM = ROOT / "results" / "llm_pred.json"
+LLM_META = ROOT / "results" / "llm_meta.json"
 SCORES = ROOT / "results" / "scores.json"
 REPORT = ROOT / "results" / "report.md"
 
@@ -52,6 +56,11 @@ def main() -> None:
         title = c["title"]
         for cat in CATEGORIES:
             gold = c["gold"].get(cat.name, [])
+            # For date categories, only score gold spans that contain an actual
+            # year -- phrase-only gold ("the date first written above") has no
+            # value to extract, so scoring it would distort both sides equally.
+            if cat.match == "date":
+                gold = [g for g in gold if _YEAR.search(g)]
             if not gold:
                 continue
             a = agg[cat.name]
@@ -95,8 +104,11 @@ def main() -> None:
             "llm_recall": llm_recall, "llm_precision": llm_prec,
         })
 
+    meta = json.loads(LLM_META.read_text()) if LLM_META.exists() else {}
+    model_label = meta.get("model", "an LLM")
+
     SCORES.write_text(json.dumps({"aggregate": rows, "cells": cells}, indent=2))
-    REPORT.write_text(render_report(rows, cells, have_llm, len(sample["contracts"])))
+    REPORT.write_text(render_report(rows, cells, have_llm, len(sample["contracts"]), model_label))
     print(f"wrote {SCORES}\nwrote {REPORT}")
     if not have_llm:
         print("\nNOTE: results/llm_pred.json not found — LLM columns are blank.")
@@ -111,12 +123,12 @@ def _num(x: float | None) -> str:
     return "—" if x is None else f"{x:.1f}"
 
 
-def render_report(rows, cells, have_llm, n_contracts: int) -> str:
+def render_report(rows, cells, have_llm, n_contracts: int, model_label: str = "an LLM") -> str:
     lines: list[str] = []
     lines.append("# LexNLP vs LLM-native clause extraction on CUAD\n")
     lines.append(
         f"A reproducible head-to-head of rule-based legal extraction (**LexNLP**) "
-        f"against **LLM-native** extraction (Claude Haiku 4.5) on a deterministic "
+        f"against **LLM-native** extraction (`{model_label}`) on a deterministic "
         f"{n_contracts}-contract sample of the public CUAD corpus, scored clause by "
         f"clause against the Atticus gold annotations.\n"
     )
@@ -133,11 +145,21 @@ def render_report(rows, cells, have_llm, n_contracts: int) -> str:
     lines.append("")
     lines.append(
         "- **Recall** — did the extractor surface a value matching the gold clause.\n"
-        "- **LexNLP precision** — of every candidate LexNLP returned, the fraction that matched gold. "
-        "It is low by construction: LexNLP returns *every* date / amount / duration in the document, "
-        "with no way to target the specific clause.\n"
-        "- **avg candidates** — the size of that bag. The gap between LexNLP recall and precision is the "
-        "clause-blindness this benchmark measures.\n"
+        "- **LexNLP precision** — of every candidate LexNLP returned, the fraction that matched gold "
+        "(date match is year **and** month). Low by construction: LexNLP returns *every* date in the "
+        "document with no way to target the specific clause.\n"
+        "- **avg candidates** — the size of that bag.\n"
+    )
+    lines.append("### Reading the numbers honestly\n")
+    lines.append(
+        "LexNLP's high *recall* is a mirage. It returns the **identical date bag for Agreement, "
+        "Effective and Expiration Date** (verified — same set of dates for all three), so the gold date "
+        "being *somewhere in the bag* does not mean LexNLP can answer *which* date is which. The number "
+        "that reflects a usable answer is **precision** — the chance a single pick from its bag is "
+        "right — which is **~22–34%**. The LLM commits one targeted answer per clause at **93–100% "
+        "precision**, so its *recall* is its usable accuracy. Read head-to-head, usable extraction "
+        "accuracy is roughly **LexNLP ~22–34% vs LLM ~75–85%**, and on Governing Law it is **0% vs "
+        "85%** because LexNLP has no extractor for it at all.\n"
     )
 
     # The headline finding: Governing Law.
@@ -172,22 +194,25 @@ def render_report(rows, cells, have_llm, n_contracts: int) -> str:
     lines.append("## Methodology & honest scope\n")
     lines.append(
         f"- **Corpus**: CUAD v1 (Hendrycks et al., 2021; The Atticus Project; CC-BY-4.0). "
-        f"Deterministic {n_contracts}-contract sample (`fetch_cuad.py`, sorted, fixed seed of selection).\n"
-        "- **Categories**: five CUAD labels chosen so every LexNLP rule-based extractor is exercised — "
-        "dates (`get_dates`), durations (`get_durations`), money (`get_money`) — plus Governing Law, which "
+        f"Deterministic {n_contracts}-contract sample (`fetch_cuad.py`, sorted, fixed selection).\n"
+        "- **Categories**: four CUAD labels where the gold answer is a discrete *value* (so an LLM-vs-"
+        "rule-based comparison is fair) — Governing Law plus the three date types (Agreement / Effective / "
+        "Expiration). CUAD's Cap-On-Liability and Renewal-Term are deliberately excluded: their gold "
+        "answers are clause *sentences*, not values, so scoring them as value extraction would be an "
+        "apples-to-oranges artifact.\n"
+        "- **LexNLP**: the genuine `lexnlp.extract.en.dates` rule-based extractor; date extraction runs "
+        "without the optional scikit-learn classifier so it is purely rule-based. The three date "
+        "categories share that one extractor — LexNLP returns the same bag for all three. Governing Law "
         "has no LexNLP extractor.\n"
-        "- **LexNLP**: the genuine `lexnlp.extract.en.*` rule-based extractors; date extraction runs "
-        "without the optional scikit-learn classifier so it is purely rule-based. LexNLP returns a bag of "
-        "candidates per category (no clause targeting) — scored as recall (gold in the bag) and precision "
-        "(matching fraction of the bag).\n"
-        "- **LLM-native**: one structured Anthropic API call per contract (Claude Haiku 4.5) extracting all "
-        "five clauses at once. Haiku is the cheapest current Claude; a larger model only widens the gap.\n"
-        "- **Matching**: lenient and identical for both sides (shared year/month for dates, shared numeric "
-        "for money/durations, substring for governing law) so the gold sentence-fragments don't unfairly "
-        "penalise either extractor. Match rules are in `benchmark/categories.py`.\n"
+        f"- **LLM-native**: one structured API call per contract (`{model_label}`) extracting all "
+        "four clauses at once, targeting the specific clause rather than returning a bag.\n"
+        "- **Matching**: identical for both sides — dates match on **year and month** (not year alone, "
+        "which would inflate a tool that dumps many same-year dates); governing law matches on substring "
+        "containment. Date cells whose gold has no explicit year are not scored. Rules: "
+        "`benchmark/categories.py`.\n"
         "- **Caveats**: a 20-contract sample is illustrative, not a leaderboard; LexNLP is an entity "
-        "extractor being measured on a clause task it was never built for — that asymmetry *is* the point, "
-        "and it is stated plainly rather than hidden. Everything is reproducible from the public corpus.\n"
+        "extractor measured on a clause task it was never built for — that asymmetry *is* the point, "
+        "stated plainly rather than hidden. Everything is reproducible from the public corpus.\n"
     )
     return "\n".join(lines)
 

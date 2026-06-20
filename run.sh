@@ -21,7 +21,14 @@ echo "==> lexnlp (rule-based)"
 PYTHONWARNINGS=ignore .venv-lexnlp/bin/python benchmark/run_lexnlp.py
 
 echo "==> llm-native"
-.venv/bin/python benchmark/run_llm.py
+# Pick the runner by the key available: Claude (run_llm.py, Anthropic or OpenRouter)
+# or Gemini (run_gemini.py). The committed results/ used gemini-2.5-flash.
+if [ -n "${ANTHROPIC_API_KEY:-}${OPENROUTER_API_KEY:-}" ] || grep -qE '^(ANTHROPIC|OPENROUTER)_API_KEY' .env 2>/dev/null; then
+  .venv/bin/python benchmark/run_llm.py
+else
+  uv pip install --python .venv google-genai >/dev/null
+  .venv/bin/python benchmark/run_gemini.py
+fi
 
 echo "==> score"
 .venv/bin/python benchmark/score.py
