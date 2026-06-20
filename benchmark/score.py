@@ -125,6 +125,7 @@ def _num(x: float | None) -> str:
 
 def render_report(rows, cells, have_llm, n_contracts: int, model_label: str = "an LLM") -> str:
     lines: list[str] = []
+    gl = next((r for r in rows if r["category"] == "Governing Law"), None)
     lines.append("# LexNLP vs LLM-native clause extraction on CUAD\n")
     lines.append(
         f"A reproducible head-to-head of rule-based legal extraction (**LexNLP**) "

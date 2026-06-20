@@ -17,7 +17,7 @@ A reproducible head-to-head of rule-based legal extraction (**LexNLP**) against 
 
 ### Reading the numbers honestly
 
-LexNLP's high *recall* is a mirage. It returns the **identical date bag for Agreement, Effective and Expiration Date** (verified — same set of dates for all three), so the gold date being *somewhere in the bag* does not mean LexNLP can answer *which* date is which. The number that reflects a usable answer is **precision** — the chance a single pick from its bag is right — which is **~22–34%**. The LLM commits one targeted answer per clause at **93–100% precision**, so its *recall* is its usable accuracy. Read head-to-head, usable extraction accuracy is roughly **LexNLP ~22–34% vs LLM ~75–85%**, and on Governing Law it is **0% vs 85%** because LexNLP has no extractor for it at all.
+LexNLP's high *recall* is a mirage. It returns the **identical date bag for Agreement, Effective and Expiration Date** (verified — same set of dates for all three), so the gold date being *somewhere in the bag* does not mean LexNLP can answer *which* date is which. The number that reflects a usable answer is **precision** — the chance a single pick from its bag is right — which is **22%–34%**. The LLM commits one targeted answer per clause at **94%+ precision**, so its *recall* is its usable accuracy. Read head-to-head, usable date-extraction accuracy is roughly **LexNLP 22%–34% vs LLM 75%–84%**, and on Governing Law it is **0% vs 100%** because LexNLP has no extractor for it at all.
 
 ## The rule-based blind spot: Governing Law
 
